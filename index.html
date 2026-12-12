@@ -3,322 +3,291 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Данил — монтаж рилсов и коротких роликов</title>
-<meta name="description" content="Монтирую Reels, Shorts и клипы из вашего видео. Вечером прислали исходник — утром ролик готов.">
-<meta property="og:title" content="Данил — монтаж рилсов и коротких роликов">
-<meta property="og:description" content="Вечером прислали исходник — утром ролик готов. Семь роликов внутри.">
-<meta property="og:image" content="media/kniga.jpg">
+<title>Данил Кощеев — монтаж рилсов и шортсов, моушн-дизайн и 3D</title>
+<meta name="description" content="Монтажёр и моушн-дизайнер. Рилсы и шортсы из подкастов, разговорные ролики, моушн-графика и 3D. Пробный ролик на вашем материале.">
+<meta property="og:title" content="Данил Кощеев — монтаж и моушн-дизайн">
+<meta property="og:description" content="Рилсы и шортсы от исходника до готового ролика.">
+<meta property="og:image" content="media/pod-seo.jpg">
+<link rel="alternate" hreflang="en" href="en/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#15171D">
+<meta name="theme-color" content="#161412">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
 <style>
+/* Те же цвета и шрифты, что в резюме (kazino/cv/make_cv.py): тёплый тёмный, кремовый, оранжевый */
 :root{
-  --paper:#E8ECF1;      /* стол, на котором лежат экраны */
-  --sheet:#FFFFFF;
-  --ink:#15171D;
-  --mute:#5D6573;
-  --line:#C9D0DA;
-  --cap:#FFDD2D;        /* жёлтая плашка субтитра */
-  --blue:#2740F5;
-  --r-screen:22px;
-  --wrap:1180px;
+  --bg:#161412; --bg2:#1E1B18; --line:#3A352F; --mute:#8F867B; --text:#F4EFE7; --sand:#DDD3C6;
+  --hot:#FF5B1A; --hot2:#FFB38F; --wrap:1240px; --r:18px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.55 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 img,video{display:block;max-width:100%}
 a{color:inherit}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
-h1,h2{font-family:Unbounded,Onest,sans-serif;margin:0;letter-spacing:-.02em}
-h2{font-weight:600;font-size:clamp(24px,3.2vw,36px);line-height:1.15}
 p{margin:0}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:Montserrat,sans-serif;margin:0;letter-spacing:-.025em;text-transform:uppercase}
+h2{font-weight:900;font-size:clamp(28px,4vw,52px);line-height:1}
+h3{font-weight:800;font-size:18px;letter-spacing:-.01em;line-height:1.15}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:6px}
+.lbl{font:600 12px/1 "Inter Tight",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 
 /* шапка */
-.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
-.name{font-family:Unbounded,sans-serif;font-weight:600;font-size:16px;text-decoration:none}
-.top nav{display:flex;gap:26px;font-size:15px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.name{font:800 15px/1 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.02em;text-decoration:none}
+.name i{font-style:normal;color:var(--hot)}
+.top nav{display:flex;gap:28px;font-size:15px}
 .top nav a{text-decoration:none;color:var(--mute)}
-.top nav a:hover{color:var(--ink)}
+.top nav a:hover{color:var(--text)}
 
-/* кнопка */
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:16px 26px;border-radius:14px;transition:transform .15s,background .15s}
-.btn:hover{background:#1B30D0;transform:translateY(-1px)}
-.btn svg{width:20px;height:20px;fill:currentColor}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--hot);color:#161412;text-decoration:none;font-weight:600;font-size:17px;padding:16px 26px;border-radius:12px;transition:transform .15s,background .15s}
+.btn:hover{background:#FF7440;transform:translateY(-1px)}
+.btn.ghost{background:none;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--sand)}
 
-/* первый экран */
-.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center;padding:36px 0 72px}
-h1{font-weight:800;font-size:clamp(34px,5.6vw,74px);line-height:1.12}
-h1 .w{display:inline-block;padding:0 .14em;margin:0 -.14em;border-radius:.16em;transition:background .12s}
-h1 .w.on{background:var(--cap)}
-.lead{font-size:clamp(18px,1.6vw,21px);max-width:30em;margin:26px 0 32px;color:#2B2F38}
-.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
-.hero-cta span{color:var(--mute);font-size:15px;max-width:16em;line-height:1.35}
+/* первый экран: слева текст, справа ролик в рамке телефона */
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:64px;align-items:center;padding:40px 0 88px}
+h1{font-weight:900;font-size:clamp(40px,6.4vw,92px);line-height:.95}
+h1 em{font-style:normal;color:var(--hot)}
+.lead{font-size:clamp(18px,1.6vw,21px);max-width:31em;margin:28px 0 34px;color:var(--sand)}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.facts{display:flex;gap:40px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+.facts b{display:block;font:900 32px/1 Montserrat,sans-serif;color:var(--text)}
+.facts span{font-size:14px;color:var(--mute)}
 
 /* экран с роликом */
-.screen{position:relative;aspect-ratio:9/16;border-radius:var(--r-screen);overflow:hidden;background:#000;box-shadow:0 1px 0 #fff inset,0 24px 50px -22px rgba(21,23,29,.55)}
-.screen video,.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.screen{position:relative;aspect-ratio:var(--ar,9/16);border-radius:var(--r);overflow:hidden;background:#000}
+.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .screen{box-shadow:0 0 0 10px #0E0C0B,0 0 0 11px var(--line),0 40px 80px -30px rgba(255,91,26,.35)}
 .player .hit{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer}
-.play{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;background:rgba(21,23,29,.72);backdrop-filter:blur(6px);color:#fff;font:500 14px/1 Onest,sans-serif;padding:9px 13px 9px 11px;border-radius:999px;pointer-events:none}
-.play i{width:0;height:0;border-left:10px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
-.prog{position:absolute;top:10px;left:12px;right:12px;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden;display:none}
-.prog b{display:block;height:100%;width:0;background:var(--cap)}
-.ctl{position:absolute;left:10px;right:10px;bottom:10px;display:none;align-items:center;gap:10px;background:rgba(21,23,29,.72);backdrop-filter:blur(6px);padding:6px 14px 6px 6px;border-radius:999px}
+.play{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;background:rgba(22,20,18,.78);backdrop-filter:blur(6px);color:#fff;font:500 14px/1 "Inter Tight",sans-serif;padding:9px 13px 9px 11px;border-radius:999px;pointer-events:none}
+.play i{width:0;height:0;border-left:10px solid var(--hot);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.prog{position:absolute;top:10px;left:12px;right:12px;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden;display:none}
+.prog b{display:block;height:100%;width:0;background:var(--hot)}
+.ctl{position:absolute;left:10px;right:10px;bottom:10px;display:none;align-items:center;gap:10px;background:rgba(22,20,18,.78);backdrop-filter:blur(6px);padding:6px 14px 6px 6px;border-radius:999px}
 .ctl button{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.14);cursor:pointer;display:grid;place-items:center}
 .ctl svg{width:18px;height:18px;fill:#fff}
 .ctl .off{display:none}
 .player.mute .ctl .on{display:none}
 .player.mute .ctl .off{display:block}
-.ctl input{flex:1;min-width:0;accent-color:var(--cap);height:4px;cursor:pointer}
+.ctl input{flex:1;min-width:0;accent-color:var(--hot);height:4px;cursor:pointer}
 .no-vol .ctl{right:auto;padding-right:6px}
 .no-vol .ctl input{display:none}
 .player.live .play{display:none}
 .player.live .prog{display:block}
 .player.live .ctl{display:flex}
-.player{transition:filter .3s,transform .3s}
+.player{transition:filter .3s}
 .player.paused::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-left:34px solid rgba(255,255,255,.9);border-top:22px solid transparent;border-bottom:22px solid transparent;pointer-events:none}
-body.focus .player:not(.live){filter:brightness(.55) saturate(.5)}
-.clip .player.live{transform:scale(1.03)}
-.hero .screen{max-width:360px;justify-self:end;width:100%;transform:rotate(1.6deg)}
+body.focus .player:not(.live){filter:brightness(.45) saturate(.4)}
 
-/* линейка монтажной дорожки */
-.ruler{height:26px;border-top:2px solid var(--ink);background:
-  repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 120px),
-  repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 24px);
-  background-size:auto 14px,auto 8px;background-repeat:repeat-x}
+/* разделы */
+section{padding:88px 0;border-top:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:44px}
+.head p{max-width:30em;color:var(--sand)}
 
-/* работы */
-.works{padding:64px 0 24px}
-.group{margin-bottom:64px}
-.group-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 32px;margin-bottom:26px}
-.group-head p{color:var(--mute);max-width:32em}
-.reel-row{display:grid;gap:22px}
-.reel-row.three{grid-template-columns:repeat(3,minmax(0,250px))}
-.reel-row.four{grid-template-columns:repeat(4,minmax(0,250px))}
-.clip figcaption{padding:14px 2px 0}
-.clip b{display:block;font-weight:700;font-size:16px;line-height:1.3}
-.clip small{display:block;color:var(--mute);font-size:14.5px;line-height:1.4;margin-top:4px}
+/* сетка работ: номер, ролик, название, задача и приём */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 22px}
+.work .num{font:900 14px/1 Montserrat,sans-serif;color:var(--hot);margin-bottom:10px;display:flex;justify-content:space-between}
+.work .num span{font:500 13px/1 "Inter Tight",sans-serif;color:var(--mute)}
+.work h3{margin:14px 0 6px}
+.work p{font-size:15px;color:var(--sand);line-height:1.45}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:4px 9px}
 
-/* порядок работы */
-.how{background:var(--sheet);padding:72px 0}
-.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s}
-.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:16px}
-.steps li::before{content:counter(s);font-family:Unbounded,sans-serif;font-weight:800;font-size:30px;display:block;margin-bottom:10px}
-.steps b{display:block;font-size:18px;margin-bottom:6px}
-.steps span{color:var(--mute);font-size:16px}
+/* пакет: форматы в настоящих пропорциях */
+.pack{display:grid;grid-template-columns:auto auto auto 1.6fr;gap:22px;align-items:end}
+.pack figure{margin:0}
+.pack figcaption{margin-top:10px;font-size:14px;color:var(--mute)}
+.f916{width:220px}.f45{width:250px}.f11{width:250px}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:56px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.strip img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px}
+.strip figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.strip figure{margin:0}
 
-/* цены */
-.prices{padding:72px 0}
-.price-list{margin:32px 0 0;border-top:2px solid var(--ink)}
-.price{display:grid;grid-template-columns:1fr auto;gap:6px 32px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.price b{font-size:20px}
-.price span{grid-column:1;color:var(--mute);max-width:36em}
-.price em{grid-row:1;grid-column:2;font-style:normal;font-family:Unbounded,sans-serif;font-weight:600;font-size:clamp(18px,2vw,24px);white-space:nowrap}
-.price.main b::after{content:"берут чаще всего";font:500 13px/1 Onest,sans-serif;background:var(--cap);padding:5px 9px;border-radius:6px;margin-left:12px;vertical-align:middle;white-space:nowrap}
+/* за кадром */
+.behind{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.chain{display:grid;grid-template-columns:1.1fr repeat(4,1fr);gap:10px;align-items:center;margin-top:18px}
+.chain img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px}
+.chain .from{aspect-ratio:1;border-radius:50%}
+.film{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:18px}
+.film img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:6px}
+.film div span{display:block;font:500 11px/1 "Inter Tight",sans-serif;color:var(--mute);margin-top:6px;text-align:center}
+.behind p.d{color:var(--sand);margin-top:14px;max-width:32em}
 
-/* конец */
-.end{background:var(--ink);color:#fff;padding:80px 0}
-.end .wrap{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
-.end h2{font-size:clamp(26px,3.8vw,46px);font-weight:800}
-.end p{color:#AEB5C2;margin-top:14px;max-width:30em}
-.end .btn{background:var(--cap);color:var(--ink)}
-.end .btn:hover{background:#FFE75C}
+/* как работаю */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
+.steps div{border-top:2px solid var(--hot);padding-top:18px}
+.steps b{display:block;font:800 17px/1.2 Montserrat,sans-serif;text-transform:uppercase;margin-bottom:8px}
+.steps p{color:var(--sand);font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
+.tools span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
 
-@media (max-width:900px){
-  .top nav{display:none}
-  .hero{grid-template-columns:1fr;gap:36px;padding:12px 0 52px}
-  .hero .screen{justify-self:start;max-width:300px}
-  .reel-row.three,.reel-row.four{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:0 24px 12px;scrollbar-width:none}
-  .reel-row::-webkit-scrollbar{display:none}
-  .clip{scroll-snap-align:center}
+/* контакт */
+.contact{padding:110px 0 70px}
+.contact h2{font-size:clamp(34px,6vw,84px)}
+.contact h2 em{font-style:normal;color:var(--hot)}
+.links{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.meta{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px;color:var(--mute);font-size:15px}
+footer{padding:28px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:1000px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .pack{grid-template-columns:1fr 1fr}
+  .pack .wide{grid-column:1/-1}
+  .f916,.f45,.f11{width:auto}
+  .rows,.behind{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr 1fr}
-  .end .wrap{grid-template-columns:1fr}
 }
-@media (max-width:520px){
-  body{font-size:16px}
+@media (max-width:720px){
   .wrap{padding:0 18px}
-  .reel-row.three,.reel-row.four{margin:0 -18px;padding:0 18px 12px}
-  .steps{grid-template-columns:1fr}
-  .price{grid-template-columns:1fr}
-  .price em{grid-row:auto;grid-column:1}
-  .price.main b::after{display:table;margin:8px 0 0}
-  .btn{width:100%;justify-content:center}
+  .top nav{display:none}
+  .hero{grid-template-columns:1fr;gap:40px;padding-top:12px}
+  .hero .screen{max-width:300px;margin:0 auto}
+  .facts{gap:24px}
+  .head{flex-direction:column;align-items:start}
+  .grid{gap:28px 14px}
+  .film{grid-template-columns:repeat(4,1fr)}
+  section{padding:64px 0}
 }
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .btn,h1 .w{transition:none}
-}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
 <header class="wrap top">
-  <a class="name" href="#">Данил, монтаж</a>
-  <nav>
-    <a href="#works">Ролики</a>
-    <a href="#how">Как работаем</a>
-    <a href="#prices">Цены</a>
-    <a data-tg href="#">Telegram</a>
-    <a href="en/" lang="en">English</a>
-  </nav>
+  <a class="name" href="#">Данил Кощеев <i>·</i> монтаж и моушн</a>
+  <nav><a href="#work">Монтаж</a><a href="#motion">Моушн и 3D</a><a href="#contact">Связаться</a><a href="en/">EN</a></nav>
 </header>
 
 <main>
-<section class="wrap hero">
+<div class="wrap hero">
   <div>
-    <h1 id="h1">Монтирую рилсы, пока Москва спит</h1>
-    <p class="lead">Вечером присылаете видео, утром забираете готовый ролик: паузы вырезаны, субтитры по словам, заголовок и обложка на месте. Я живу на шесть часов впереди Москвы, поэтому ваш вечер — мой рабочий день.</p>
-    <div class="hero-cta">
-      <a class="btn" data-tg href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19c-.2 1-.9 1.3-1.8.8l-4.900-3.600-2.400 2.300c-.3.3-.5.5-1 .5l.3-5 9-8.100c.4-.4-.1-.5-.6-.2L6.200 12.600 1.400 11.100c-1-.3-1-1 .2-1.500L20.500 2.400c.9-.3 1.700.2 1.400 1.900z"/></svg>Написать в Telegram</a>
-      <span>Первый ролик — на пробу. Не подойдёт, расходимся без обид.</span>
+    <p class="lbl">Монтаж и моушн-дизайн</p>
+    <h1 style="margin-top:18px">Рилсы и шортсы <em>от исходника</em> до готового ролика.</h1>
+    <p class="lead">Нарезки из подкастов, разговорные рилсы, моушн-графика и 3D. Работаю удалённо из Кореи: присылаете вечером, к утру по Москве готово. Пробный ролик делаю на вашем материале.</p>
+    <div class="cta"><a class="btn" href="#work">Смотреть работы</a><a class="btn ghost" href="#contact">Написать</a></div>
+    <div class="facts">
+      <div><b>100+</b><span>коротких роликов</span></div>
+      <div><b>2+ года</b><span>монтажа и моушн-дизайна</span></div>
+      <div><b>50+</b><span>2D и 3D роликов для ювелирного бренда</span></div>
     </div>
   </div>
-  <figure class="screen player" style="margin:0" data-id="kniga" data-hero data-label="Смотреть ролик «Недочитанная книга» со звуком" data-len="0:39"></figure>
-</section>
+  <figure class="screen player" style="margin:0" data-id="pod-seo" data-hero data-label="Смотреть шортс «SEOшники берут деньги за нулевой результат» со звуком"></figure>
+</div>
 
-<div class="ruler" aria-hidden="true"></div>
-
-<section class="works wrap" id="works">
-  <div class="group">
-    <div class="group-head">
-      <h2>Разговорные ролики</h2>
-      <p>Человек говорит в камеру. Моя работа — чтобы это досмотрели: темп, субтитры, карточки с цифрами, наезды.</p>
-    </div>
-    <div class="reel-row three">
-      <figure class="clip" style="margin:0">
-        <div class="screen player" data-id="kniga" data-label="Смотреть ролик «Недочитанная книга»" data-len="0:39"></div>
-        <figcaption><b>Недочитанная книга</b><small>Карточки с цифрами, схема, переписка на весь экран</small></figcaption>
-      </figure>
-      <figure class="clip" style="margin:0">
-        <div class="screen player" data-id="voda" data-label="Смотреть ролик «Нейросеть льёт воду»" data-len="0:39"></div>
-        <figcaption><b>Нейросеть льёт воду</b><small>Субтитры по словам, вырезаны все паузы</small></figcaption>
-      </figure>
-      <figure class="clip" style="margin:0">
-        <div class="screen player" data-id="wifi" data-label="Смотреть ролик «Wi-Fi в два раза быстрее»" data-len="0:45"></div>
-        <figcaption><b>Wi-Fi в два раза быстрее</b><small>Вставки с экрана, наезды на главное</small></figcaption>
-      </figure>
-    </div>
-  </div>
-
-  <div class="group">
-    <div class="group-head">
-      <h2>Нарезки из подкастов</h2>
-      <p>Из часового выпуска достаю моменты, которые работают сами по себе. Вертикальный кадр, субтитры по словам, заголовок, музыка под настроение, в конце ссылка на полный выпуск. Эти три собраны из открытых выпусков как образец, авторы не мои клиенты.</p>
-    </div>
-    <div class="reel-row three">
-      <figure class="clip" style="margin:0">
-        <div class="screen player" data-id="pod-seo" data-label="Смотреть шортс «SEOшники берут деньги за нулевой результат»" data-len="0:40"></div>
-        <figcaption><b>SEO за нулевой результат</b><small>Подкаст про бизнес: заставка, инфографика из слов гостя</small></figcaption>
-      </figure>
-      <figure class="clip" style="margin:0">
-        <div class="screen player" data-id="pod-glupost" data-label="Смотреть шортс «Чемпионат глупостей»" data-len="0:35"></div>
-        <figcaption><b>Чемпионат глупостей</b><small>Из часового выпуска, история с началом и концом</small></figcaption>
-      </figure>
-      <figure class="clip" style="margin:0">
-        <div class="screen player" data-id="pod-rynok" data-label="Смотреть шортс «Банк растёт и платит дивиденды»" data-len="0:49"></div>
-        <figcaption><b>Банк растёт и платит дивиденды</b><small>Гость про финансы: цифры и графики по ходу речи</small></figcaption>
-      </figure>
-    </div>
-  </div>
-
-  <div class="group">
-    <div class="group-head">
-      <h2>Ролики без съёмки</h2>
-      <p>Камера не нужна. Из текста собираю историю: картинки, анимация, озвучка, субтитры. Эти четыре сделаны для программы Sunlight.</p>
-    </div>
-    <div class="reel-row four">
-      <figure class="clip" style="margin:0">
-        <div class="screen player" data-id="nagrada" data-label="Смотреть ролик «Награда за тюрьму»" data-len="0:35"></div>
-        <figcaption><b>Награда за тюрьму</b><small>История в картинках</small></figcaption>
-      </figure>
-      <figure class="clip" style="margin:0">
-        <div class="screen player" data-id="ozherelie" data-label="Смотреть ролик «Ожерелье»" data-len="0:37"></div>
-        <figcaption><b>Ожерелье</b><small>История в картинках</small></figcaption>
-      </figure>
-      <figure class="clip" style="margin:0">
-        <div class="screen player" data-id="kolco" data-label="Смотреть ролик «Кольцо на пальце»" data-len="0:31"></div>
-        <figcaption><b>Кольцо на пальце</b><small>Инфографика и цифры</small></figcaption>
-      </figure>
-      <figure class="clip" style="margin:0">
-        <div class="screen player" data-id="seif" data-label="Смотреть ролик «Кража из сейфа»" data-len="0:33"></div>
-        <figcaption><b>Кража из сейфа</b><small>Доска расследования</small></figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section class="how" id="how">
+<section id="work">
   <div class="wrap">
-    <h2>Как работаем</h2>
-    <ol class="steps">
-      <li><b>Присылаете видео</b><span>В Telegram или ссылкой на облако. Можно как сняли, с дублями и оговорками.</span></li>
-      <li><b>Утром ролик у вас</b><span>Монтирую, пока в Москве ночь. Один ролик — к следующему утру.</span></li>
-      <li><b>Правки</b><span>Пишете, что поменять. Правлю в тот же день, без доплат.</span></li>
-      <li><b>Дальше по вашему стилю</b><span>Шрифт, цвета и плашки запоминаю. Следующие ролики выходят в одном виде.</span></li>
-    </ol>
+    <div class="head"><h2>Монтаж рилсов<br>и шортсов</h2><p>Нажмите на ролик, чтобы смотреть со звуком. Под каждым: какая была задача и что я сделал.</p></div>
+    <div class="grid">
+      <article class="work"><div class="num">01<span>подкаст · 0:40</span></div>
+        <div class="screen player" data-id="pod-seo" data-label="Смотреть шортс «SEOшники берут деньги за нулевой результат»" data-len="0:40"></div>
+        <h3>Нарезка подкаста</h3><p>Спорный момент из выпуска в шортс: зацепка в первые секунды, субтитры по словам, инфографика.</p>
+        <div class="tags"><span>зацепка</span><span>субтитры</span><span>инфографика</span></div></article>
+      <article class="work"><div class="num">02<span>подкаст · 0:35</span></div>
+        <div class="screen player" data-id="pod-glupost" data-label="Смотреть шортс «Чемпионат глупостей»" data-len="0:35"></div>
+        <h3>Шортс с юмором</h3><p>Смешной кусок разговора: паузы и вставки там, где смешно.</p>
+        <div class="tags"><span>темп</span><span>вставки</span></div></article>
+      <article class="work"><div class="num">03<span>разговорный · 0:39</span></div>
+        <div class="screen player" data-id="kniga" data-label="Смотреть ролик «Недочитанная книга»" data-len="0:39"></div>
+        <h3>Разговорный ролик</h3><p>Один человек в кадре, а смотреть не скучно: темп, зумы, текст по словам.</p>
+        <div class="tags"><span>зумы</span><span>кинетический текст</span></div></article>
+      <article class="work"><div class="num">04<span>разговорный · 0:45</span></div>
+        <div class="screen player" data-id="wifi" data-label="Смотреть ролик «Wi-Fi в два раза быстрее»" data-len="0:45"></div>
+        <h3>Ролик-совет</h3><p>Полезный совет в формате рилса: шаги на экране, звук на каждое действие.</p>
+        <div class="tags"><span>графика</span><span>звук</span></div></article>
+    </div>
   </div>
 </section>
 
-<section class="prices wrap" id="prices">
-  <h2>Цены</h2>
-  <div class="price-list">
-    <div class="price"><b>Один ролик</b><em>2 500 ₽</em><span>До минуты, из вашего видео. Субтитры, заголовок, обложка, правки.</span></div>
-    <div class="price main"><b>12 роликов в месяц</b><em>27 000 ₽</em><span>Три ролика в неделю в одном стиле. Вы снимаете, остальное на мне.</span></div>
-    <div class="price"><b>20 роликов в месяц</b><em>40 000 ₽</em><span>Ролик каждый будний день. Выходит по 2 000 за ролик.</span></div>
-    <div class="price"><b>30 роликов в месяц</b><em>54 000 ₽</em><span>Ролик каждый день. Выходит по 1 800 за ролик.</span></div>
-    <div class="price"><b>Нарезка длинного видео</b><em>по объёму</em><span>Подкаст, вебинар или интервью режу на короткие ролики с субтитрами.</span></div>
-    <div class="price"><b>Ролик без съёмки</b><em>по задаче</em><span>Анимация, инфографика и озвучка по вашему тексту.</span></div>
+<section id="motion">
+  <div class="wrap">
+    <div class="head"><h2>Моушн и 3D</h2><p>Персонажи, предметы и сцены для рекламы и роликов-историй.</p></div>
+    <div class="grid">
+      <article class="work"><div class="num">01<span>3D-персонаж</span></div>
+        <div class="screen player" data-id="karra" data-label="Смотреть «Ворон Карра»" data-len="0:05"></div>
+        <h3>Ворон Карра</h3><p>От 2D-рисунка до 3D-персонажа в Blender, вписан в настоящую улицу.</p>
+        <div class="tags"><span>Blender</span><span>совмещение</span></div></article>
+      <article class="work"><div class="num">02<span>3D-предмет</span></div>
+        <div class="screen player" data-id="pendant" data-label="Смотреть «Кулон»" data-len="0:05"></div>
+        <h3>Кулон</h3><p>Кулон на тонкой цепочке: металл, камни, свет и плавная камера.</p>
+        <div class="tags"><span>Blender</span><span>предмет</span></div></article>
+      <article class="work"><div class="num">03<span>ролик-история</span></div>
+        <div class="screen player" data-id="harbor" data-label="Смотреть «Пожар в гавани»" data-len="1:34"></div>
+        <h3>Пожар в гавани</h3><p>Ролик-история руками: снимаюсь на зелёном фоне и строю мир вокруг себя.</p>
+        <div class="tags"><span>зелёный фон</span><span>After Effects</span></div></article>
+      <article class="work"><div class="num">04<span>3D-сцена</span></div>
+        <div class="screen player" data-id="room" data-label="Смотреть «Потерянное кольцо»" data-len="0:21"></div>
+        <h3>Потерянное кольцо</h3><p>Кольцо проваливается сквозь пол и летит через весь дом до подвала. Один непрерывный пролёт камеры в 3D.</p>
+        <div class="tags"><span>Blender</span><span>камера</span><span>свет</span></div></article>
+    </div>
+    <div class="behind" style="margin-top:64px">
+      <div>
+        <p class="lbl">Ворон Карра · рисунок → 3D</p>
+        <div class="chain">
+          <img class="from" src="media/karra_2d.jpg" alt="Карра, исходный рисунок" loading="lazy">
+          <img src="media/karra_k1.jpg" alt="Карра в 3D, кадр 1" loading="lazy">
+          <img src="media/karra_k3.jpg" alt="Карра в 3D, кадр 2" loading="lazy">
+          <img src="media/karra_k5.jpg" alt="Карра в 3D, кадр 3" loading="lazy">
+          <img src="media/karra_k4.jpg" alt="Карра в 3D, кадр 4" loading="lazy">
+        </div>
+      </div>
+      <p class="d" style="align-self:end">Персонаж начинается с плоского рисунка. Собираю его в Blender, сохраняю лицо и цвета, потом ставлю свет как на настоящей съёмке.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><h2>Как работаю</h2></div>
+    <div class="steps">
+      <div><b>Разбираю задачу</b><p>Смотрю исходник и ваш образец: темп, текст, звук.</p></div>
+      <div><b>Нахожу зацепку</b><p>Выбираю сильный момент и собираю первые секунды так, чтобы не пролистали.</p></div>
+      <div><b>Монтаж и графика</b><p>Субтитры, текст по смыслу, звук на каждое действие.</p></div>
+      <div><b>Правки и выгрузка</b><p>Все форматы под площадки. Правки — нормальная часть работы.</p></div>
+    </div>
+    <div class="tools"><span>After Effects</span><span>Premiere Pro</span><span>Blender</span><span>Photoshop</span></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="lbl">Разовые заказы и постоянная работа</p>
+    <h2 style="margin-top:18px">Нужен монтаж?<br><em>Напишите.</em></h2>
+    <div class="links">
+      <a class="btn" data-tg>Telegram @danil912</a>
+      <a class="btn ghost" href="mailto:reels.danil@gmail.com">reels.danil@gmail.com</a>
+    </div>
+    <div class="meta"><span>Южная Корея, удалённо · UTC+9 (Москва +6)</span><span>Пробный ролик на вашем материале</span><a href="en/">Креативы для игровых студий — на английской версии →</a></div>
   </div>
 </section>
 </main>
 
-<footer class="end">
-  <div class="wrap">
-    <div>
-      <h2>Пришлите одно видео на пробу</h2>
-      <p>Смонтирую к утру. По одному ролику сразу видно, подходим ли мы друг другу.</p>
-    </div>
-    <a class="btn" data-tg href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19c-.2 1-.9 1.3-1.8.8l-4.900-3.600-2.400 2.300c-.3.3-.5.5-1 .5l.3-5 9-8.100c.4-.4-.1-.5-.6-.2L6.200 12.600 1.400 11.100c-1-.3-1-1 .2-1.500L20.500 2.400c.9-.3 1.700.2 1.400 1.900z"/></svg>Написать в Telegram</a>
-  </div>
-</footer>
+<footer><div class="wrap"><span>© 2026 Данил Кощеев</span><span>Полные версии и исходники по запросу</span></div></footer>
 
 <script>
-// ← сюда вписать ник аккаунта для клиентов (без @)
 const TELEGRAM = "danil912";
 document.querySelectorAll("[data-tg]").forEach(a => { a.href = "https://t.me/" + TELEGRAM; a.target = "_blank"; a.rel = "noopener"; });
 
-// заголовок проходит подсветкой по словам — как субтитры в ролике
-const h1 = document.getElementById("h1");
-h1.innerHTML = h1.textContent.trim().split(" ").map(w => `<span class="w">${w}</span>`).join(" ");
-const words = [...h1.querySelectorAll(".w")];
-function captions() {
-  words.forEach((w, i) => {
-    setTimeout(() => { words.forEach(x => x.classList.remove("on")); w.classList.add("on"); }, 500 + i * 420);
-  });
-}
-if (matchMedia("(prefers-reduced-motion: reduce)").matches) words[words.length - 1].classList.add("on");
-else captions();
 
-// ролики: без звука играют сами, пока видны; по нажатию — полный ролик со звуком
+// ролики: без звука играют сами, пока видны; по нажатию — полный ролик со звуком (как на старой странице, проверено)
 let VOL = 0.35;
 try { const x = parseFloat(localStorage.getItem("vol")); if (x >= 0 && x <= 1) VOL = x; } catch (e) {}
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const probe = document.createElement("video"); probe.volume = 0.5;
-if (probe.volume !== 0.5) document.body.classList.add("no-vol");   // на айфоне громкость только кнопками телефона
-const ICON_ON = '<svg class="on" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.500 3A4.500 4.500 0 0 0 14 8v8a4.500 4.500 0 0 0 2.500-4zM14 3.200v2.100a7 7 0 0 1 0 13.400v2.100a9 9 0 0 0 0-17.600z"/></svg>';
-const ICON_OFF = '<svg class="off" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm18.600 0L20.200 7.600 18 9.800l-2.200-2.200L14.400 9l2.200 2.200-2.200 2.200 1.400 1.400 2.200-2.200 2.200 2.200 1.400-1.400-2.200-2.200z"/></svg>';
+if (probe.volume !== 0.5) document.body.classList.add("no-vol");
+const ICON_ON = '<svg class="on" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const ICON_OFF = '<svg class="off" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm18.6 0L20.2 7.6 18 9.8l-2.2-2.2L14.4 9l2.2 2.2-2.2 2.2 1.4 1.4 2.2-2.2 2.2 2.2 1.4-1.4-2.2-2.2z"/></svg>';
 const players = [];
-
 function makePlayer(box) {
   const id = box.dataset.id, hero = "hero" in box.dataset;
-  const full = `media/${id}.mp4`, prev = hero ? full : `media/${id}-p.mp4`;
+  const full = `media/${id}.mp4`, prev = `media/${id}-p.mp4`;   // всегда лёгкое превью, полный — по нажатию
   box.innerHTML = `<video muted loop playsinline preload="${hero ? "auto" : "none"}" poster="media/${id}.jpg" src="${prev}"></video>
     <button type="button" class="hit" aria-label="${box.dataset.label}"></button>
-    <span class="play"><i></i>${hero ? "Включить звук" : box.dataset.len}</span>
+    <span class="play"><i></i>${hero ? "Со звуком" : box.dataset.len}</span>
     <div class="prog"><b></b></div>
     <div class="ctl"><button type="button" aria-label="Звук">${ICON_ON}${ICON_OFF}</button>
     <input type="range" min="0" max="1" step="0.05" aria-label="Громкость"></div>`;
@@ -327,7 +296,7 @@ function makePlayer(box) {
   const p = { box, v, visible: false,
     live() {
       players.forEach(o => o !== p && o.quiet());
-      if (!hero) v.src = full;
+      v.src = full;
       v.loop = false; v.currentTime = 0; v.volume = VOL; v.muted = VOL === 0; range.value = VOL;
       box.classList.add("live"); box.classList.toggle("mute", v.muted); box.classList.remove("paused");
       document.body.classList.add("focus"); v.play();
@@ -335,7 +304,7 @@ function makePlayer(box) {
     quiet() {
       if (!box.classList.contains("live")) return;
       box.classList.remove("live", "paused", "mute"); v.muted = true; v.loop = true;
-      if (!hero) v.src = prev;
+      v.src = prev;
       if (!players.some(o => o.box.classList.contains("live"))) document.body.classList.remove("focus");
       p.auto();
     },
@@ -355,7 +324,6 @@ function makePlayer(box) {
   v.addEventListener("timeupdate", () => { if (v.duration) bar.style.width = (v.currentTime / v.duration * 100) + "%"; });
   v.addEventListener("ended", () => p.quiet());
   players.push(p);
-  return p;
 }
 document.querySelectorAll(".player").forEach(makePlayer);
 const io = new IntersectionObserver(es => es.forEach(e => {
