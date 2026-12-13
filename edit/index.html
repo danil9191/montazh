@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Данил Кощеев — монтаж рилсов и шортсов</title>
+<meta name="description" content="Монтажёр и моушн-дизайнер. Рилсы и шортсы из подкастов, разговорные ролики, моушн-графика и 3D. Пробный ролик на вашем материале.">
+<meta property="og:title" content="Данил Кощеев — монтаж и моушн-дизайн">
+<meta property="og:description" content="Рилсы и шортсы от исходника до готового ролика.">
+<meta property="og:image" content="../media/pod-seo.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#161412">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+<style>
+/* Те же цвета и шрифты, что в резюме (kazino/cv/make_cv.py): тёплый тёмный, кремовый, оранжевый */
+:root{
+  --bg:#161412; --bg2:#1E1B18; --line:#3A352F; --mute:#8F867B; --text:#F4EFE7; --sand:#DDD3C6;
+  --hot:#FF5B1A; --hot2:#FFB38F; --wrap:1240px; --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.55 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:Montserrat,sans-serif;margin:0;letter-spacing:-.025em;text-transform:uppercase}
+h2{font-weight:900;font-size:clamp(28px,4vw,52px);line-height:1}
+h3{font-weight:800;font-size:18px;letter-spacing:-.01em;line-height:1.15}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:6px}
+.lbl{font:600 12px/1 "Inter Tight",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+
+/* шапка */
+.top{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.name{font:800 15px/1 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.02em;text-decoration:none}
+.name i{font-style:normal;color:var(--hot)}
+.top nav{display:flex;gap:28px;font-size:15px}
+.top nav a{text-decoration:none;color:var(--mute)}
+.top nav a:hover{color:var(--text)}
+
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--hot);color:#161412;text-decoration:none;font-weight:600;font-size:17px;padding:16px 26px;border-radius:12px;transition:transform .15s,background .15s}
+.btn:hover{background:#FF7440;transform:translateY(-1px)}
+.btn.ghost{background:none;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--sand)}
+
+/* первый экран: слева текст, справа ролик в рамке телефона */
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:64px;align-items:center;padding:40px 0 88px}
+h1{font-weight:900;font-size:clamp(40px,6.4vw,92px);line-height:.95}
+h1 em{font-style:normal;color:var(--hot)}
+.lead{font-size:clamp(18px,1.6vw,21px);max-width:31em;margin:28px 0 34px;color:var(--sand)}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.facts{display:flex;gap:40px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+.facts b{display:block;font:900 32px/1 Montserrat,sans-serif;color:var(--text)}
+.facts span{font-size:14px;color:var(--mute)}
+
+/* экран с роликом */
+.screen{position:relative;aspect-ratio:var(--ar,9/16);border-radius:var(--r);overflow:hidden;background:#000}
+.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .screen{box-shadow:0 0 0 10px #0E0C0B,0 0 0 11px var(--line),0 40px 80px -30px rgba(255,91,26,.35)}
+.player .hit{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer}
+.play{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;background:rgba(22,20,18,.78);backdrop-filter:blur(6px);color:#fff;font:500 14px/1 "Inter Tight",sans-serif;padding:9px 13px 9px 11px;border-radius:999px;pointer-events:none}
+.play i{width:0;height:0;border-left:10px solid var(--hot);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.prog{position:absolute;top:10px;left:12px;right:12px;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden;display:none}
+.prog b{display:block;height:100%;width:0;background:var(--hot)}
+.ctl{position:absolute;left:10px;right:10px;bottom:10px;display:none;align-items:center;gap:10px;background:rgba(22,20,18,.78);backdrop-filter:blur(6px);padding:6px 14px 6px 6px;border-radius:999px}
+.ctl button{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.14);cursor:pointer;display:grid;place-items:center}
+.ctl svg{width:18px;height:18px;fill:#fff}
+.ctl .off{display:none}
+.player.mute .ctl .on{display:none}
+.player.mute .ctl .off{display:block}
+.ctl input{flex:1;min-width:0;accent-color:var(--hot);height:4px;cursor:pointer}
+.no-vol .ctl{right:auto;padding-right:6px}
+.no-vol .ctl input{display:none}
+.player.live .play{display:none}
+.player.live .prog{display:block}
+.player.live .ctl{display:flex}
+.player{transition:filter .3s}
+.player.paused::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-left:34px solid rgba(255,255,255,.9);border-top:22px solid transparent;border-bottom:22px solid transparent;pointer-events:none}
+body.focus .player:not(.live){filter:brightness(.45) saturate(.4)}
+
+/* разделы */
+section{padding:88px 0;border-top:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:44px}
+.head p{max-width:30em;color:var(--sand)}
+
+/* сетка работ: номер, ролик, название, задача и приём */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 22px}
+.work .num{font:900 14px/1 Montserrat,sans-serif;color:var(--hot);margin-bottom:10px;display:flex;justify-content:space-between}
+.work .num span{font:500 13px/1 "Inter Tight",sans-serif;color:var(--mute)}
+.work h3{margin:14px 0 6px}
+.work p{font-size:15px;color:var(--sand);line-height:1.45}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:4px 9px}
+
+/* пакет: форматы в настоящих пропорциях */
+.pack{display:grid;grid-template-columns:auto auto auto 1.6fr;gap:22px;align-items:end}
+.pack figure{margin:0}
+.pack figcaption{margin-top:10px;font-size:14px;color:var(--mute)}
+.f916{width:220px}.f45{width:250px}.f11{width:250px}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:56px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.strip img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px}
+.strip figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.strip figure{margin:0}
+
+/* за кадром */
+.behind{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.chain{display:grid;grid-template-columns:1.1fr repeat(4,1fr);gap:10px;align-items:center;margin-top:18px}
+.chain img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px}
+.chain .from{aspect-ratio:1;border-radius:50%}
+.film{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:18px}
+.film img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:6px}
+.film div span{display:block;font:500 11px/1 "Inter Tight",sans-serif;color:var(--mute);margin-top:6px;text-align:center}
+.behind p.d{color:var(--sand);margin-top:14px;max-width:32em}
+
+/* как работаю */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
+.steps div{border-top:2px solid var(--hot);padding-top:18px}
+.steps b{display:block;font:800 17px/1.2 Montserrat,sans-serif;text-transform:uppercase;margin-bottom:8px}
+.steps p{color:var(--sand);font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
+.tools span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
+
+/* контакт */
+.contact{padding:110px 0 70px}
+.contact h2{font-size:clamp(34px,6vw,84px)}
+.contact h2 em{font-style:normal;color:var(--hot)}
+.links{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.meta{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px;color:var(--mute);font-size:15px}
+footer{padding:28px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:1000px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .pack{grid-template-columns:1fr 1fr}
+  .pack .wide{grid-column:1/-1}
+  .f916,.f45,.f11{width:auto}
+  .rows,.behind{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .wrap{padding:0 18px}
+  .top nav{display:none}
+  .hero{grid-template-columns:1fr;gap:40px;padding-top:12px}
+  .hero .screen{max-width:300px;margin:0 auto}
+  .facts{gap:24px}
+  .head{flex-direction:column;align-items:start}
+  .grid{gap:28px 14px}
+  .film{grid-template-columns:repeat(4,1fr)}
+  section{padding:64px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="name" href="../">Данил Кощеев <i>·</i> монтаж</a>
+  <nav><a href="#work">Работы</a><a href="../motion/">Моушн и 3D</a><a href="#contact">Связаться</a></nav>
+</header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <p class="lbl">Монтаж рилсов и шортсов</p>
+    <h1 style="margin-top:18px">Рилсы и шортсы <em>от исходника</em> до готового ролика.</h1>
+    <p class="lead">Нарезки из подкастов, разговорные рилсы и ролики-советы. Работаю удалённо из Кореи: присылаете вечером, к утру по Москве готово. Пробный ролик делаю на вашем материале.</p>
+    <div class="cta"><a class="btn" href="#work">Смотреть работы</a><a class="btn ghost" href="#contact">Написать</a></div>
+    <div class="facts">
+      <div><b>100+</b><span>коротких роликов</span></div>
+      <div><b>2+ года</b><span>монтажа и моушн-дизайна</span></div>
+      <div><b>50+</b><span>2D и 3D роликов для ювелирного бренда</span></div>
+    </div>
+  </div>
+  <figure class="screen player" style="margin:0" data-id="pod-seo" data-hero data-label="Смотреть шортс «SEOшники берут деньги за нулевой результат» со звуком"></figure>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="head"><h2>Монтаж рилсов<br>и шортсов</h2><p>Нажмите на ролик, чтобы смотреть со звуком. Под каждым: какая была задача и что я сделал.</p></div>
+    <div class="grid">
+      <article class="work"><div class="num">01<span>подкаст · 0:40</span></div>
+        <div class="screen player" data-id="pod-seo" data-label="Смотреть шортс «SEOшники берут деньги за нулевой результат»" data-len="0:40"></div>
+        <h3>Нарезка подкаста</h3><p>Спорный момент из выпуска в шортс: зацепка в первые секунды, субтитры по словам, инфографика.</p>
+        <div class="tags"><span>зацепка</span><span>субтитры</span><span>инфографика</span></div></article>
+      <article class="work"><div class="num">02<span>подкаст · 0:35</span></div>
+        <div class="screen player" data-id="pod-glupost" data-label="Смотреть шортс «Чемпионат глупостей»" data-len="0:35"></div>
+        <h3>Шортс с юмором</h3><p>Смешной кусок разговора: паузы и вставки там, где смешно.</p>
+        <div class="tags"><span>темп</span><span>вставки</span></div></article>
+      <article class="work"><div class="num">03<span>разговорный · 0:39</span></div>
+        <div class="screen player" data-id="kniga" data-label="Смотреть ролик «Недочитанная книга»" data-len="0:39"></div>
+        <h3>Разговорный ролик</h3><p>Один человек в кадре, а смотреть не скучно: темп, зумы, текст по словам.</p>
+        <div class="tags"><span>зумы</span><span>кинетический текст</span></div></article>
+      <article class="work"><div class="num">04<span>разговорный · 0:45</span></div>
+        <div class="screen player" data-id="wifi" data-label="Смотреть ролик «Wi-Fi в два раза быстрее»" data-len="0:45"></div>
+        <h3>Ролик-совет</h3><p>Полезный совет в формате рилса: шаги на экране, звук на каждое действие.</p>
+        <div class="tags"><span>графика</span><span>звук</span></div></article>
+    </div>
+  </div>
+</section>
+
+
+<section>
+  <div class="wrap">
+    <div class="head"><h2>Как работаю</h2></div>
+    <div class="steps">
+      <div><b>Разбираю задачу</b><p>Смотрю исходник и ваш образец: темп, текст, звук.</p></div>
+      <div><b>Нахожу зацепку</b><p>Выбираю сильный момент и собираю первые секунды так, чтобы не пролистали.</p></div>
+      <div><b>Монтаж и графика</b><p>Субтитры, текст по смыслу, звук на каждое действие.</p></div>
+      <div><b>Правки и выгрузка</b><p>Все форматы под площадки. Правки — нормальная часть работы.</p></div>
+    </div>
+    <div class="tools"><span>After Effects</span><span>Premiere Pro</span><span>Blender</span><span>Photoshop</span></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="lbl">Разовые заказы и постоянная работа</p>
+    <h2 style="margin-top:18px">Нужен монтаж?<br><em>Напишите.</em></h2>
+    <div class="links">
+      <a class="btn" data-tg>Telegram @danil912</a>
+      <a class="btn ghost" href="mailto:reels.danil@gmail.com">reels.danil@gmail.com</a>
+    </div>
+    <div class="meta"><span>Южная Корея, удалённо · UTC+9 (Москва +6)</span><span>Пробный ролик на вашем материале</span><a href="../motion/">Моушн-дизайн и 3D →</a></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Данил Кощеев</span><span>Полные версии и исходники по запросу</span></div></footer>
+
+<script>
+const TELEGRAM = "danil912";
+document.querySelectorAll("[data-tg]").forEach(a => { a.href = "https://t.me/" + TELEGRAM; a.target = "_blank"; a.rel = "noopener"; });
+
+
+// ролики: без звука играют сами, пока видны; по нажатию — полный ролик со звуком (как на старой странице, проверено)
+let VOL = 0.35;
+try { const x = parseFloat(localStorage.getItem("vol")); if (x >= 0 && x <= 1) VOL = x; } catch (e) {}
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const probe = document.createElement("video"); probe.volume = 0.5;
+if (probe.volume !== 0.5) document.body.classList.add("no-vol");
+const ICON_ON = '<svg class="on" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const ICON_OFF = '<svg class="off" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm18.6 0L20.2 7.6 18 9.8l-2.2-2.2L14.4 9l2.2 2.2-2.2 2.2 1.4 1.4 2.2-2.2 2.2 2.2 1.4-1.4-2.2-2.2z"/></svg>';
+const players = [];
+function makePlayer(box) {
+  const id = box.dataset.id, hero = "hero" in box.dataset;
+  const full = `../media/${id}.mp4`, prev = `../media/${id}-p.mp4`;   // всегда лёгкое превью, полный — по нажатию
+  box.innerHTML = `<video muted loop playsinline preload="${hero ? "auto" : "none"}" poster="../media/${id}.jpg" src="${prev}"></video>
+    <button type="button" class="hit" aria-label="${box.dataset.label}"></button>
+    <span class="play"><i></i>${hero ? "Со звуком" : box.dataset.len}</span>
+    <div class="prog"><b></b></div>
+    <div class="ctl"><button type="button" aria-label="Звук">${ICON_ON}${ICON_OFF}</button>
+    <input type="range" min="0" max="1" step="0.05" aria-label="Громкость"></div>`;
+  const v = box.querySelector("video"), bar = box.querySelector(".prog b"), range = box.querySelector("input");
+  v.muted = true;
+  const p = { box, v, visible: false,
+    live() {
+      players.forEach(o => o !== p && o.quiet());
+      v.src = full;
+      v.loop = false; v.currentTime = 0; v.volume = VOL; v.muted = VOL === 0; range.value = VOL;
+      box.classList.add("live"); box.classList.toggle("mute", v.muted); box.classList.remove("paused");
+      document.body.classList.add("focus"); v.play();
+    },
+    quiet() {
+      if (!box.classList.contains("live")) return;
+      box.classList.remove("live", "paused", "mute"); v.muted = true; v.loop = true;
+      v.src = prev;
+      if (!players.some(o => o.box.classList.contains("live"))) document.body.classList.remove("focus");
+      p.auto();
+    },
+    auto() {
+      if (box.classList.contains("live")) return;
+      if (p.visible && !calm) v.play().catch(() => {}); else v.pause();
+    } };
+  box.querySelector(".hit").addEventListener("click", () => {
+    if (!box.classList.contains("live")) return p.live();
+    if (v.paused) { v.play(); box.classList.remove("paused"); } else { v.pause(); box.classList.add("paused"); }
+  });
+  box.querySelector(".ctl button").addEventListener("click", () => { v.muted = !v.muted; box.classList.toggle("mute", v.muted); });
+  range.addEventListener("input", () => {
+    VOL = +range.value; v.volume = VOL; v.muted = VOL === 0; box.classList.toggle("mute", v.muted);
+    try { localStorage.setItem("vol", VOL); } catch (e) {}
+  });
+  v.addEventListener("timeupdate", () => { if (v.duration) bar.style.width = (v.currentTime / v.duration * 100) + "%"; });
+  v.addEventListener("ended", () => p.quiet());
+  players.push(p);
+}
+document.querySelectorAll(".player").forEach(makePlayer);
+const io = new IntersectionObserver(es => es.forEach(e => {
+  const p = players.find(o => o.box === e.target);
+  p.visible = e.intersectionRatio >= 0.5;
+  if (!p.visible && p.box.classList.contains("live")) p.quiet(); else p.auto();
+}), { threshold: [0, 0.5, 1] });
+players.forEach(p => io.observe(p.box));
+document.addEventListener("keydown", e => { if (e.key === "Escape") players.forEach(p => p.quiet()); });
+</script>
+</body>
+</html>
