@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Danil Koshcheev — Motion Designer: slot and game ad creatives</title>
-<meta name="description" content="Motion designer and video editor. Slot and casual game ad creatives from idea to final export: story intros, reels on the beat, 3D characters, every format and language.">
+<title>Danil Koshcheev — Motion Designer: ad creatives for games, slots and products</title>
+<meta name="description" content="Motion designer. Ad creatives for mobile games, slots and products, from idea to final export: 3D in Blender, animation in After Effects, every format and language.">
 <meta property="og:title" content="Danil Koshcheev — Motion Designer">
-<meta property="og:description" content="Slot and game ad creatives, from idea to final export.">
-<meta property="og:image" content="../media/frost.jpg">
+<meta property="og:description" content="Ad creatives for games, slots and products, from idea to final export.">
+<meta property="og:image" content="../media/levers.jpg">
 <link rel="alternate" hreflang="ru" href="../">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
@@ -97,6 +97,24 @@ section{padding:88px 0;border-top:1px solid var(--line)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .tags span{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:4px 9px}
 
+/* новые кейсы: ролик в рамке телефона + идея + разбор по кадрам */
+.cases{display:grid;gap:96px}
+.case{display:grid;grid-template-columns:310px 1fr;gap:64px;align-items:center}
+.case.flip{grid-template-columns:1fr 310px}
+.case.flip .screen{order:2}
+.case .screen{box-shadow:0 0 0 9px #0E0C0B,0 0 0 10px var(--line),0 40px 80px -30px rgba(255,91,26,.35)}
+.case .kind{display:flex;align-items:center;gap:12px}
+.case .kind b{background:var(--hot);color:#161412;font:700 11px/1 "Inter Tight",sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.case h3{font-weight:900;font-size:clamp(32px,3.6vw,54px);line-height:.95;margin:16px 0 18px}
+.case .idea{font:600 clamp(19px,1.7vw,23px)/1.35 "Inter Tight",sans-serif;color:var(--text);max-width:30em}
+.case .idea em{font-style:normal;color:var(--hot)}
+.case p.d{color:var(--sand);margin-top:14px;max-width:36em}
+.beats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px;max-width:560px}
+.beats figure{margin:0}
+.beats img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px}
+.beats figcaption{font-size:12px;line-height:1.3;color:var(--mute);margin-top:8px}
+.beats figcaption i{font-style:normal;color:var(--hot2);display:block;margin-bottom:2px}
+
 /* пакет: форматы в настоящих пропорциях */
 .pack{display:grid;grid-template-columns:auto auto auto 1.6fr;gap:22px;align-items:end}
 .pack figure{margin:0}
@@ -141,6 +159,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .pack .wide{grid-column:1/-1}
   .f916,.f45,.f11{width:auto}
   .rows,.behind{grid-template-columns:1fr}
+  .case,.case.flip{grid-template-columns:1fr;gap:36px}
+  .case .screen,.case.flip .screen{order:0;max-width:300px;width:100%;margin:0 auto}
   .steps{grid-template-columns:1fr 1fr}
 }
 @media (max-width:720px){
@@ -160,28 +180,81 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <body>
 <header class="wrap top">
   <a class="name" href="#">Danil Koshcheev <i>·</i> Motion Designer</a>
-  <nav><a href="#work">Work</a><a href="#pack">Ad pack</a><a href="#behind">Behind the work</a><a href="#contact">Contact</a><a href="../">RU</a></nav>
+  <nav><a href="#new">New</a><a href="#work">Work</a><a href="#pack">Ad pack</a><a href="#behind">Behind the work</a><a href="#contact">Contact</a><a href="../">RU</a></nav>
 </header>
 
 <main>
 <div class="wrap hero">
   <div>
-    <p class="lbl">Slot and game ad creatives</p>
+    <p class="lbl">Ad creatives for games, slots and products</p>
     <h1 style="margin-top:18px">Short vertical ads, <em>from idea</em> to final export.</h1>
-    <p class="lead">Story intros, reels that stop on the beat, 3D characters and sound. Then the same creative in every format, hook and language your team needs to test.</p>
-    <div class="cta"><a class="btn" href="#work">See the work</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+    <p class="lead">Playable-style game ads, slot reels that stop on the beat, 3D products in Blender, animation and sound in After Effects. Then the same creative in every format, hook and language your team needs to test.</p>
+    <div class="cta"><a class="btn" href="#new">See the work</a><a class="btn ghost" href="#contact">Get in touch</a></div>
     <div class="facts">
       <div><b>100+</b><span>short videos made</span></div>
       <div><b>2+ years</b><span>editing and motion design</span></div>
       <div><b>50+</b><span>2D and 3D videos for one jewelry brand</span></div>
     </div>
   </div>
-  <figure class="screen player" style="margin:0" data-id="frost" data-hero data-label="Watch Frost Fortune with sound"></figure>
+  <figure class="screen player" style="margin:0" data-id="levers" data-hero data-label="Watch Gold Levers with sound"></figure>
 </div>
+
+<section id="new">
+  <div class="wrap">
+    <div class="head"><h2>New work</h2><p>Three directions, one case each: a puzzle game, a merge game and a product in 3D. Tap the video to watch with sound.</p></div>
+    <div class="cases">
+      <article class="case">
+        <div class="screen player" data-id="levers" data-label="Watch Gold Levers" data-len="0:21"></div>
+        <div>
+          <div class="kind"><b>mobile game</b><span class="lbl">pull-the-lever puzzle · 0:21</span></div>
+          <h3>Gold Levers</h3>
+          <p class="idea">The viewer picks the wrong lever first. <em>Lava, oops, rewind,</em> and only then the right one.</p>
+          <p class="d">A fail-then-win hook, the format puzzle games use most. Lava, water and the pile of coins are real 3D simulations in Blender, so every pour looks different. Then win, level complete and an end card.</p>
+          <div class="beats">
+            <figure><img src="../media/levers_f1.jpg" alt="Gold Levers: which lever saves the miner" loading="lazy"><figcaption><i>0:00</i>Question hook</figcaption></figure>
+            <figure><img src="../media/levers_f2.jpg" alt="Gold Levers: lava falls on the miner" loading="lazy"><figcaption><i>0:03</i>Fail</figcaption></figure>
+            <figure><img src="../media/levers_f3.jpg" alt="Gold Levers: coins pour, jackpot" loading="lazy"><figcaption><i>0:12</i>Rewind and win</figcaption></figure>
+            <figure><img src="../media/levers_f4.jpg" alt="Gold Levers: end card" loading="lazy"><figcaption><i>0:19</i>End card</figcaption></figure>
+          </div>
+        </div>
+      </article>
+      <article class="case flip">
+        <div class="screen player" data-id="merge" data-label="Watch Sweet Merge" data-len="0:18"></div>
+        <div>
+          <div class="kind"><b>mobile game</b><span class="lbl">merge puzzle · 0:18</span></div>
+          <h3>Sweet Merge</h3>
+          <p class="idea">Most merge ads show a board just for looks. Here the board is <em>a real puzzle with exactly one move.</em></p>
+          <p class="d">You can pause and find it yourself. The move is the most boring tile on the board, and it starts a chain of 8 merges that ends with a three-tier cake. Timer, wrong tries, a hint, combo counter, end card.</p>
+          <div class="beats">
+            <figure><img src="../media/merge_f1.jpg" alt="Sweet Merge: only one move, find it" loading="lazy"><figcaption><i>0:00</i>Challenge</figcaption></figure>
+            <figure><img src="../media/merge_f2.jpg" alt="Sweet Merge: the hint" loading="lazy"><figcaption><i>0:08</i>The boring one</figcaption></figure>
+            <figure><img src="../media/merge_f3.jpg" alt="Sweet Merge: combo chain" loading="lazy"><figcaption><i>0:11</i>Chain of 8</figcaption></figure>
+            <figure><img src="../media/merge_f4.jpg" alt="Sweet Merge: the cake" loading="lazy"><figcaption><i>0:14</i>Payoff</figcaption></figure>
+          </div>
+        </div>
+      </article>
+      <article class="case">
+        <div class="screen player" data-id="kelvin" data-label="Watch KELVIN" data-len="0:20"></div>
+        <div>
+          <div class="kind"><b>3D product</b><span class="lbl">marketplace ad · 0:20</span></div>
+          <h3>KELVIN</h3>
+          <p class="idea">Don't say the bottle keeps heat. <em>Show it.</em></p>
+          <p class="d">It opens with a thermal camera: a mug and the bottle side by side, six hours in three seconds. Then the product in one camera move, a cutaway with the ring, the vacuum wall and the steel flask, an upside-down test and an end card. Everything is 3D in Blender.</p>
+          <div class="beats">
+            <figure><img src="../media/kelvin_f1.jpg" alt="KELVIN: thermal camera, mug versus bottle" loading="lazy"><figcaption><i>0:01</i>Thermal hook</figcaption></figure>
+            <figure><img src="../media/kelvin_f2.jpg" alt="KELVIN: silicone ring" loading="lazy"><figcaption><i>0:09</i>What's inside</figcaption></figure>
+            <figure><img src="../media/kelvin_f3.jpg" alt="KELVIN: cutaway of the vacuum wall" loading="lazy"><figcaption><i>0:11</i>Cutaway</figcaption></figure>
+            <figure><img src="../media/kelvin_f4.jpg" alt="KELVIN: upside down, zero drops" loading="lazy"><figcaption><i>0:15</i>Proof</figcaption></figure>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
 <section id="work">
   <div class="wrap">
-    <div class="head"><h2>Selected work</h2><p>Tap any video to watch it with sound. Under each one: what the task was and what I did.</p></div>
+    <div class="head"><h2>Slots and more</h2><p>Slot ads, 3D and story reels. Tap any video to watch it with sound. Under each one: what the task was and what I did.</p></div>
     <div class="grid">
       <article class="work">
         <div class="num">01<span>slot ad · 0:30</span></div>
@@ -313,7 +386,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section class="contact" id="contact">
   <div class="wrap">
     <p class="lbl">Open to full-time remote and freelance</p>
-    <h2 style="margin-top:18px">Need creatives<br>for your game? <em>Let's talk.</em></h2>
+    <h2 style="margin-top:18px">Need creatives<br>for your product? <em>Let's talk.</em></h2>
     <div class="links">
       <a class="btn" data-tg>Telegram @danil1150</a>
       <a class="btn ghost" href="mailto:reels.danil@gmail.com">reels.danil@gmail.com</a>
@@ -323,7 +396,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Danil Koshcheev</span><span>Full-length project files on request</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Danil Koshcheev</span><span>Demo ads made for portfolio: game and product names are fictional. Project files on request</span></div></footer>
 
 <script>
 const TELEGRAM = "danil1150";

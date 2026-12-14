@@ -5,7 +5,8 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
 M = SITE / "media"
-K, S = Path(r"D:\work\shtab\kazino"), Path(r"D:\work\sunlight\stories")
+K, S = Path(r"D:\work\motion\kazino"), Path(r"D:\work\sunlight\stories")
+MO = Path(r"D:\work\motion")
 # id: (исходник, секунда превью, crf)
 V = {
     "frost":    (K / "v2/frost_fortune_v2.mp4", 6.0, 27),
@@ -15,11 +16,17 @@ V = {
     "pendant":  (S / "_proba_blender_jewel/blender_bowl.mp4", 0.3, 24),
     "harbor":   (K / "Финал_1_2.mp4", 20.0, 28),
     "room":     (S / "_proba_fall/fall_v9_3d.mp4", 0.5, 26),
-    "talk":     (Path(r"D:\work\shtab\clip\готовые\en-sample-1\clip.mp4"), 2.0, 27),   # английский шортс, был на сайте с «да» Данила
+    "talk":     (Path(r"D:\work\montazh\clip\готовые\en-sample-1\clip.mp4"), 2.0, 27),   # английский шортс, был на сайте с «да» Данила
     "frost45":  (K / "pack/out/frost_4x5.mp4", 6.0, 27),
     "frost11":  (K / "pack/out/frost_1x1.mp4", 6.0, 27),
     "frost169": (K / "pack/out/frost_16x9.mp4", 6.0, 27),
+    # 15.12.2026: новые работы «Моушна», приняты Данилом 13–15.12 (термос KELVIN, игры Gold Levers и Sweet Merge)
+    "kelvin":   (MO / "tovar/kelvin2.mp4", 9.0, 25),
+    "levers":   (MO / "igra/2_levers/probe/full3d.mp4", 2.6, 26),
+    "merge":    (MO / "igra/3_merge/play.mp4", 13.4, 26),
 }
+# кадры для разбора кейса: id -> секунды (media/<id>_f<n>.jpg)
+FRAMES = {"kelvin": [1.0, 9.6, 11.2, 15.6], "levers": [0.6, 3.6, 12.6, 19.6], "merge": [0.6, 8.2, 11.4, 14.6]}
 IMG = Path(r"D:\work\shtab\kazino\cv\img")
 PICS = ["hook_A", "hook_B", "hook_C", "lang_pt", "lang_es", "lang_de", "karra_2d", "karra_k1", "karra_k3", "karra_k4", "karra_k5",
         "hf_1", "hf_3", "hf_5", "hf_9", "hf_12", "hf_16", "hf_20", "hf_26"]
@@ -41,6 +48,11 @@ def video(i):
     print(f"{i}: {mb:.1f} МБ, превью {(M / f'{i}-p.mp4').stat().st_size / 1e3:.0f} КБ", flush=True)
 
 
+def frames(i):
+    for n, s in enumerate(FRAMES.get(i, []), 1):
+        run("-ss", s, "-i", V[i][0], "-frames:v", 1, "-vf", "scale=360:-2", "-q:v", 4, "-strict", "unofficial", M / f"{i}_f{n}.jpg")
+
+
 def pics():
     for p in PICS:
         run("-i", IMG / f"{p}.jpg", "-vf", "scale='min(540,iw)':-2", "-q:v", 4, "-strict", "unofficial", M / f"{p}.jpg")
@@ -51,5 +63,6 @@ if __name__ == "__main__":
     ids = sys.argv[1:] or list(V)
     for i in ids:
         video(i)
+        frames(i)
     if not sys.argv[1:]:
         pics()
