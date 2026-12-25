@@ -109,6 +109,9 @@ section{padding:88px 0;border-top:1px solid var(--line)}
 .case .idea{font:600 clamp(19px,1.7vw,23px)/1.35 "Inter Tight",sans-serif;color:var(--text);max-width:30em}
 .case .idea em{font-style:normal;color:var(--hot)}
 .case p.d{color:var(--sand);margin-top:14px;max-width:36em}
+.game img,.game iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.game .hit{position:absolute;inset:0;width:100%;border:0;padding:0;cursor:pointer;background:linear-gradient(transparent 40%,rgba(0,0,0,.35))}
+.game .hit span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;background:var(--hot);color:#161412;font:800 18px/1 "Inter Tight",sans-serif;padding:16px 24px;border-radius:999px}
 .beats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px;max-width:560px}
 .beats figure{margin:0}
 .beats img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px}
@@ -201,9 +204,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <section id="new">
   <div class="wrap">
-    <div class="head"><h2>New work</h2><p>Three directions, one case each: a puzzle game, a merge game and a product in 3D. Tap the video to watch with sound.</p></div>
+    <div class="head"><h2>New work</h2><p>A playable ad you can play right here, a puzzle game, a merge game and a product in 3D. Tap the videos to watch with sound.</p></div>
     <div class="cases">
       <article class="case">
+        <div class="screen game" id="rust"><img src="../media/rust.jpg" alt="Rust to Race: a rusty car on bricks with a cat on the roof"><button type="button" class="hit" aria-label="Play Rust to Race"><span>Tap to play</span></button></div>
+        <div>
+          <div class="kind"><b>playable ad</b><span class="lbl">HTML5 · car tycoon and racing</span></div>
+          <h3>Rust to Race</h3>
+          <p class="idea">Don't watch it, <em>play it.</em> Three taps turn a wreck into a race car, then you shift on green.</p>
+          <p class="d">Wheels, engine, paint, and the cat on the roof changes its mind with every upgrade. Then a drag race with two endings: win, or lose by a nose. One HTML file under 1 MB, no network requests, sound made in code. Unofficial concept for an idle racing game, art made with AI tools and cut into layers.</p>
+          <div class="beats">
+            <figure><img src="../media/rust_f1.jpg" alt="Rust to Race: car on bricks, first tap" loading="lazy"><figcaption><i>Tap 1</i>A wreck</figcaption></figure>
+            <figure><img src="../media/rust_f2.jpg" alt="Rust to Race: fresh paint" loading="lazy"><figcaption><i>Tap 3</i>Fresh paint</figcaption></figure>
+            <figure><img src="../media/rust_f3.jpg" alt="Rust to Race: shift on green" loading="lazy"><figcaption><i>Race</i>Shift on green</figcaption></figure>
+            <figure><img src="../media/rust_f4.jpg" alt="Rust to Race: end card" loading="lazy"><figcaption><i>End card</i>Play now</figcaption></figure>
+          </div>
+        </div>
+      </article>
+      <article class="case flip">
         <div class="screen player" data-id="levers" data-label="Watch Gold Levers" data-len="0:21"></div>
         <div>
           <div class="kind"><b>mobile game</b><span class="lbl">pull-the-lever puzzle · 0:21</span></div>
@@ -218,7 +236,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           </div>
         </div>
       </article>
-      <article class="case flip">
+      <article class="case">
         <div class="screen player" data-id="merge" data-label="Watch Sweet Merge" data-len="0:18"></div>
         <div>
           <div class="kind"><b>mobile game</b><span class="lbl">merge puzzle · 0:18</span></div>
@@ -233,7 +251,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           </div>
         </div>
       </article>
-      <article class="case">
+      <article class="case flip">
         <div class="screen player" data-id="kelvin" data-label="Watch KELVIN" data-len="0:20"></div>
         <div>
           <div class="kind"><b>3D product</b><span class="lbl">marketplace ad · 0:20</span></div>
@@ -466,6 +484,10 @@ function makePlayer(box) {
   players.push(p);
 }
 document.querySelectorAll(".player").forEach(makePlayer);
+document.querySelector("#rust .hit").addEventListener("click", () => {
+  players.forEach(o => o.quiet());
+  document.getElementById("rust").innerHTML = '<iframe src="../playable/" title="Rust to Race, playable ad" allow="autoplay"></iframe>';
+});
 const io = new IntersectionObserver(es => es.forEach(e => {
   const p = players.find(o => o.box === e.target);
   p.visible = e.intersectionRatio >= 0.5;
