@@ -109,6 +109,10 @@ section{padding:88px 0;border-top:1px solid var(--line)}
 .case .idea{font:600 clamp(19px,1.7vw,23px)/1.35 "Inter Tight",sans-serif;color:var(--text);max-width:30em}
 .case .idea em{font-style:normal;color:var(--hot)}
 .case p.d{color:var(--sand);margin-top:14px;max-width:36em}
+.case.wide{grid-template-columns:1fr;gap:40px}
+.case.wide .txt{display:grid;grid-template-columns:1fr 1fr;gap:20px 64px;align-items:start}
+.case.wide .beats{margin-top:0;max-width:none;grid-template-columns:1fr 1fr}
+.case.wide .beats img{aspect-ratio:16/9}
 .beats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px;max-width:560px}
 .beats figure{margin:0}
 .beats img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px}
@@ -161,6 +165,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .rows,.behind{grid-template-columns:1fr}
   .case,.case.flip{grid-template-columns:1fr;gap:36px}
   .case .screen,.case.flip .screen{order:0;max-width:300px;width:100%;margin:0 auto}
+  .case.wide .screen{max-width:none}
+  .case.wide .txt{grid-template-columns:1fr;gap:28px}
   .steps{grid-template-columns:1fr 1fr}
 }
 @media (max-width:720px){
@@ -201,7 +207,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <section id="new">
   <div class="wrap">
-    <div class="head"><h2>Featured case</h2><p>A 3D product ad from idea to final export. Tap the video to watch with sound.</p></div>
+    <div class="head"><h2>Featured cases</h2><p>3D product ads from idea to final export. Tap the video to watch with sound.</p></div>
     <div class="cases">
       <article class="case">
         <div class="screen player" data-id="kelvin" data-label="Watch KELVIN" data-len="0:20"></div>
@@ -215,6 +221,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
             <figure><img src="../media/kelvin_f2.jpg" alt="KELVIN: silicone ring" loading="lazy"><figcaption><i>0:09</i>What's inside</figcaption></figure>
             <figure><img src="../media/kelvin_f3.jpg" alt="KELVIN: cutaway of the vacuum wall" loading="lazy"><figcaption><i>0:11</i>Cutaway</figcaption></figure>
             <figure><img src="../media/kelvin_f4.jpg" alt="KELVIN: upside down, zero drops" loading="lazy"><figcaption><i>0:15</i>Proof</figcaption></figure>
+          </div>
+        </div>
+      </article>
+      <article class="case wide">
+        <div class="screen player" style="--ar:16/9" data-id="vellune" data-label="Watch VELLUNE" data-len="0:16"></div>
+        <div class="txt">
+          <div>
+            <div class="kind"><b>3D product</b><span class="lbl">cosmetics ad · 0:16</span></div>
+            <h3>VELLUNE</h3>
+            <p class="idea">Slow, warm, <em>close enough to touch.</em></p>
+            <p class="d">One pass of light across the lid, then the jar slowly unscrews and opens to the cream. Model, materials, animation and light, all made from scratch in Blender. Concept for a fictional brand.</p>
+          </div>
+          <div class="beats">
+            <figure><img src="../media/vellune_f1.jpg" alt="VELLUNE: light passing across the lid" loading="lazy"><figcaption><i>0:02</i>Light pass</figcaption></figure>
+            <figure><img src="../media/vellune_f2.jpg" alt="VELLUNE: the lid unscrews" loading="lazy"><figcaption><i>0:07</i>Unscrewing</figcaption></figure>
+            <figure><img src="../media/vellune_f3.jpg" alt="VELLUNE: the cream inside the open jar" loading="lazy"><figcaption><i>0:09</i>The cream</figcaption></figure>
+            <figure><img src="../media/vellune_f4.jpg" alt="VELLUNE: the closed jar, final shot" loading="lazy"><figcaption><i>0:15</i>Final shot</figcaption></figure>
           </div>
         </div>
       </article>
